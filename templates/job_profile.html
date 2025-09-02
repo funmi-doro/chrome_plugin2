@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="space-y-3 text-sm">
+  <div class="flex items-start justify-between">
+    <div>
+      <div class="text-lg font-semibold">{{ job.title }}</div>
+      <div class="text-gray-600">{{ job.company }} • {{ job.location }} • {{ job.employment_type }}</div>
+    </div>
+    <a href="{{ source_url }}" class="text-blue-600 underline" target="_blank">Source</a>
+  </div>
+  <div class="grid grid-cols-2 gap-2">
+    <div class="p-2 bg-gray-50 border rounded">Posted: {{ job.posted }}</div>
+    <div class="p-2 bg-gray-50 border rounded">Experience: {{ job.experience }}</div>
+    <div class="p-2 bg-gray-50 border rounded">Comp: {{ job.compensation }}</div>
+    <div class="p-2 bg-gray-50 border rounded">Stack: {{ job.tech_stack | join(', ') }}</div>
+  </div>
+  <div>
+    <div class="text-gray-500">Description</div>
+    <p class="border rounded p-2">{{ job.description }}</p>
+  </div>
+  <div class="border rounded p-2">
+    <div class="font-semibold">Match Summary</div>
+    <div>Match score: <span class="font-mono">{{ (job_match.match_score * 100) | round(0) }}%</span></div>
+    <div class="grid grid-cols-3 gap-2">
+      <div>
+        <div class="text-gray-500">Highlights</div>
+        <ul class="list-disc pl-5">{% for h in job_match.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        <div class="text-gray-500">Gaps</div>
+        <ul class="list-disc pl-5">{% for g in job_match.gaps %}<li>{{ g }}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        <div class="text-gray-500">Recommendations</div>
+        <ul class="list-disc pl-5">{% for r in job_match.recommendations %}<li>{{ r }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

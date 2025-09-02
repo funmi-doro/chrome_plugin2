@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or 'MyLane Extension' }}</title>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --panel-w: 30vw; --panel-h: 50vh; }
+    body { background: transparent; }
+    .panel {
+      width: var(--panel-w);
+      max-width: 480px;
+      height: var(--panel-h);
+      min-height: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      display: flex;
+      flex-direction: column;
+    }
+    header, footer { flex: 0 0 auto; }
+    main { flex: 1 1 auto; overflow: auto; }
+  </style>
+</head>
+<body class="p-4">
+  <div class="panel border border-gray-200">
+    <header class="flex items-center justify-between px-4 py-2 bg-gray-50 border-b">
+      <div class="flex items-center gap-2">
+        <img src="/static/logo.svg" alt="Logo" class="h-6 w-6" />
+        <span class="font-semibold">MyLane</span>
+      </div>
+      <div class="text-sm text-gray-500">{{ user.email if user else '' }}</div>
+    </header>
+    <main class="p-4">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="px-4 py-2 bg-gray-50 border-t">
+      {% block actions %}
+      <div class="flex gap-2">
+        <button class="px-3 py-1.5 rounded bg-blue-600 text-white text-sm" hx-post="/action/save" hx-target="#action-result" hx-swap="innerHTML">Save</button>
+        <button class="px-3 py-1.5 rounded bg-green-600 text-white text-sm" hx-post="/action/apply" hx-target="#action-result" hx-swap="innerHTML">Apply</button>
+        <button class="px-3 py-1.5 rounded bg-purple-600 text-white text-sm" hx-post="/action/follow-company" hx-target="#action-result" hx-swap="innerHTML">Follow</button>
+      </div>
+      <div id="action-result" class="mt-2 text-sm"></div>
+      {% endblock %}
+    </footer>
+  </div>
+</body>
+</html>

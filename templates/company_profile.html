@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="space-y-3">
+  <div class="flex items-center justify-between">
+    <div class="text-lg font-semibold">{{ company.name }}</div>
+    <a href="{{ company.website }}" class="text-blue-600 text-sm underline" target="_blank">Visit</a>
+  </div>
+  <div class="grid grid-cols-2 gap-2 text-sm">
+    <div><span class="text-gray-500">Industry:</span> {{ company.industry }}</div>
+    <div><span class="text-gray-500">Size:</span> {{ company.size }}</div>
+    <div><span class="text-gray-500">Founded:</span> {{ company.founded }}</div>
+  </div>
+  <div class="text-sm"><span class="text-gray-500">Values:</span> {{ company.values | join(', ') }}</div>
+  <div class="grid grid-cols-3 gap-2 text-sm">
+    <div class="p-2 bg-gray-50 border rounded">Culture: {{ company.ratings.culture }}</div>
+    <div class="p-2 bg-gray-50 border rounded">W/L Balance: {{ company.ratings.work_life_balance }}</div>
+    <div class="p-2 bg-gray-50 border rounded">Diversity: {{ company.ratings.diversity }}</div>
+  </div>
+  <div class="text-sm"><span class="text-gray-500">Summary:</span> {{ company.summary }}</div>
+  <div class="text-sm">
+    <div class="text-gray-500">Signals:</div>
+    <ul class="list-disc pl-5">
+      {% for s in company.signals %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

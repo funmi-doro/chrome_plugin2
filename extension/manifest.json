@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "MyLane Job Assistant",
+  "version": "0.1.0",
+  "description": "Tools for job seekers: company and job insights on any page.",
+  "permissions": ["activeTab", "storage", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "MyLane",
+    "default_popup": "popup.html"
+  }
+}

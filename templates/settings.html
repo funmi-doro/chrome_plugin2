@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="space-y-4">
+  <div class="text-lg font-semibold">User Settings</div>
+  <form class="space-y-2" hx-post="/settings/save" hx-target="#save-result" hx-swap="innerHTML">
+    <label class="block text-sm">Job alerts
+      <select name="job_alerts" class="w-full border rounded px-2 py-1">
+        <option value="true" {% if settings.job_alerts %}selected{% endif %}>Enabled</option>
+        <option value="false" {% if not settings.job_alerts %}selected{% endif %}>Disabled</option>
+      </select>
+    </label>
+    <label class="block text-sm">Preferred locations
+      <input name="preferred_locations" value="{{ settings.preferred_locations | join(', ') }}" class="w-full border rounded px-2 py-1" />
+    </label>
+    <label class="block text-sm">Salary range
+      <input name="salary_range" value="{{ settings.salary_range }}" class="w-full border rounded px-2 py-1" />
+    </label>
+    <button class="px-3 py-2 bg-blue-600 text-white rounded text-sm">Save Settings</button>
+  </form>
+  <div id="save-result" class="text-sm"></div>
+</div>
+{% endblock %}
